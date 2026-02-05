@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import {computed} from 'vue'
 import Button from 'primevue/button'
 import AccountForm from './AccountForm.vue'
-import { useAccountsStore } from '@/stores/accounts'
+import {useAccountsStore} from '@/stores/accounts'
 
 const store = useAccountsStore()
 
 const accounts = computed(() => store.accounts)
 
-function addAccount() {
+const addAccount = () => {
   store.addAccount()
 }
 </script>
@@ -18,44 +18,49 @@ function addAccount() {
     <div class="header">
       <h1>Учетные записи</h1>
       <Button
-        icon="pi pi-plus"
-        severity="secondary"
-        rounded
-        text
-        class="add-btn"
-        aria-label="Добавить учетную запись"
-        @click="addAccount"
+          icon="pi pi-plus"
+          severity="secondary"
+          rounded
+          text
+          class="add-btn"
+          aria-label="Добавить учетную запись"
+          @click="addAccount"
       />
     </div>
 
     <div class="hint-box">
-      <span class="hint-icon" aria-hidden="true">?</span>
+      <span class="hint-icon" aria-hidden="true"
+      >
+        ?
+      </span>
       <span class="hint-text">
         Для указания нескольких меток для одной пары логин/пароль используйте разделитель ;
       </span>
     </div>
 
-    <div v-if="accounts.length === 0" class="empty-state">
+    <div v-if="accounts.length === 0"
+         class="empty-state"
+    >
       <p>Нет учетных записей. Нажмите кнопку «+» для создания новой.</p>
     </div>
 
     <div v-else class="table-wrap">
       <table class="accounts-table">
         <thead>
-          <tr>
-            <th>Метки</th>
-            <th>Тип записи</th>
-            <th>Логин</th>
-            <th>Пароль</th>
-            <th class="col-actions"></th>
-          </tr>
+        <tr>
+          <th>Метки</th>
+          <th>Тип записи</th>
+          <th>Логин</th>
+          <th>Пароль</th>
+          <th class="col-actions"></th>
+        </tr>
         </thead>
         <tbody>
-          <AccountForm
+        <AccountForm
             v-for="account in accounts"
             :key="account.id"
             :account="account"
-          />
+        />
         </tbody>
       </table>
     </div>
@@ -65,6 +70,7 @@ function addAccount() {
 <style scoped>
 .account-list {
   max-width: 100%;
+  min-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
 }
@@ -80,7 +86,7 @@ function addAccount() {
 
 .header h1 {
   margin: 0;
-  color: #212529;
+  color: #495057;
   font-size: 1.5rem;
   font-weight: 700;
 }
@@ -143,8 +149,6 @@ function addAccount() {
 
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
   background: #fff;
 }
 
@@ -157,10 +161,8 @@ function addAccount() {
 .accounts-table th {
   text-align: left;
   padding: 0.75rem 1rem;
-  background: #f8f9fa;
   font-weight: 600;
   color: #495057;
-  border-bottom: 1px solid #dee2e6;
 }
 
 .accounts-table th.col-actions {

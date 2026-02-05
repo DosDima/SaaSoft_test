@@ -129,7 +129,8 @@ watch(() => props.account.id, () => {
         v-model="label"
         :class="{ 'p-invalid': errors.label }"
         :maxlength="50"
-        placeholder="Метки через ;"
+        :minlength="2"
+        placeholder="Метки"
         class="cell-input"
         @blur="onBlur('label')"
       />
@@ -145,7 +146,7 @@ watch(() => props.account.id, () => {
         @change="onTypeChange"
       />
     </td>
-    <td class="cell-login">
+    <td :colspan="showPassword ? 1 : 2" class="cell-login" :class="{ 'cell-login-full': !showPassword }">
       <InputText
         v-model="login"
         :class="{ 'p-invalid': errors.login }"
@@ -155,19 +156,17 @@ watch(() => props.account.id, () => {
         @blur="onBlur('login')"
       />
     </td>
-    <td class="cell-password">
-      <template v-if="showPassword">
-        <Password
-          v-model="password"
-          :class="{ 'p-invalid': errors.password }"
-          :maxlength="100"
-          placeholder="Пароль"
-          :feedback="false"
-          toggleMask
-          class="cell-input cell-password-input"
-          @blur="onBlur('password')"
-        />
-      </template>
+    <td v-if="showPassword" class="cell-password">
+      <Password
+        v-model="password"
+        :class="{ 'p-invalid': errors.password }"
+        :maxlength="100"
+        placeholder="Пароль"
+        :feedback="false"
+        toggleMask
+        class="cell-input cell-password-input"
+        @blur="onBlur('password')"
+      />
     </td>
     <td class="cell-actions">
       <Button
@@ -196,7 +195,7 @@ watch(() => props.account.id, () => {
 
 .cell-input {
   width: 100%;
-  min-width: 0;
+  min-width: 200px;
 }
 
 .cell-labels {
